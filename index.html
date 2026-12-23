@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accords de guitare</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#f7f6f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="search">
+      <input id="q" type="text" placeholder="Am7, F#m7b5, D/F#, Rém7…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Nom de l'accord" autofocus>
+      <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+    </div>
+    <div class="bar">
+      <div class="tabs" role="tablist">
+        <button id="tab-chords" role="tab" aria-selected="true">Accords</button>
+        <button id="tab-key" role="tab" aria-selected="false">Tonalité</button>
+        <button id="tab-favs" role="tab" aria-selected="false">Favoris</button>
+        <button id="tab-tools" role="tab" aria-selected="false">Outils</button>
+        <button id="tab-ear" role="tab" aria-selected="false">Oreille</button>
+      </div>
+      <select id="tuning" aria-label="Accordage"></select>
+      <select id="capo" aria-label="Capodastre"></select>
+      <button id="mode" class="mode" aria-pressed="false">Afficher les intervalles</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-chords">
+      <div id="key-panel" class="key-panel" hidden>
+        <div class="key-row">
+          <select id="key-tonic" aria-label="Note de la tonalité"></select>
+          <select id="key-mode" aria-label="Mode"></select>
+          <button id="key-sev" class="mode" aria-pressed="false">Avec les septièmes</button>
+        </div>
+        <div class="key-row">
+          <select id="scale-kind" aria-label="Gamme">
+            <option value="full">Gamme complète</option>
+            <option value="penta">Pentatonique</option>
+          </select>
+          <strong id="scale"></strong>
+          <button id="scale-play" class="play" aria-label="Écouter la gamme">▶</button>
+          <button id="scale-toggle" class="mode" aria-pressed="false" aria-controls="neck">Voir sur le manche</button>
+        </div>
+        <div id="neck-row" class="key-row" hidden>
+          <select id="neck-for" aria-label="Instrument du manche">
+            <option value="guitar">Manche de guitare</option>
+            <option value="bass">Manche de basse</option>
+          </select>
+        </div>
+        <p id="key-parent" class="msg key-parent"></p>
+        <div id="neck" class="neck-wrap" tabindex="0" role="region" aria-label="Manche" hidden></div>
+        <div id="key-chords" class="key-chords"></div>
+        <h2>Progression</h2>
+        <div class="key-row">
+          <select id="prog" aria-label="Progression d'accords"></select>
+          <button id="prog-play" class="mode" aria-pressed="false">▶ Jouer en boucle</button>
+          <label class="tempo"><input id="prog-bpm" type="range" min="40" max="220" aria-label="Tempo de la progression"> <span id="prog-bpm-label"></span></label>
+        </div>
+        <div id="prog-chords" class="key-chords"></div>
+      </div>
+      <div id="head" class="chord-head" hidden>
+        <div class="title-row">
+          <h1 id="name"></h1>
+          <button id="fav-chord" class="star" aria-label="Ajouter l'accord aux favoris">☆</button>
+        </div>
+        <p class="tones"><span id="notes"></span><span class="sep">·</span><span id="intervals"></span></p>
+        <p id="capo-note" class="msg capo-note" hidden></p>
+      </div>
+      <p id="msg" class="msg">Tapez un nom d'accord pour voir ses positions.</p>
+      <div id="grid" class="grid"></div>
+      <button id="more" class="more" hidden>Voir plus</button>
+    </section>
+    <section id="view-favs" hidden>
+      <p id="favs-empty" class="msg">Ajoutez un accord ou une position avec ☆ pour le retrouver ici.</p>
+      <ul id="favs" class="favs"></ul>
+    </section>
+    <section id="view-tools" hidden>
+      <h2>Accordeur</h2>
+      <div class="key-row">
+        <button id="tuner-toggle" class="mode" aria-pressed="false">Activer le micro</button>
+        <select id="tuner-for" aria-label="Instrument à accorder">
+          <option value="guitar">Guitare</option>
+          <option value="bass">Basse</option>
+        </select>
+      </div>
+      <p id="tuner-capo" class="msg" hidden>Enlève le capo pour accorder.</p>
+      <div id="tuner" class="tuner">
+        <div id="tuner-note" class="tuner-note">–</div>
+        <div class="gauge" aria-hidden="true"><i></i><b id="needle"></b></div>
+        <p id="tuner-state" class="msg" role="status">Active le micro, puis joue une corde.</p>
+      </div>
+      <p class="msg">Touche une corde pour entendre sa note :</p>
+      <div id="tuner-strings" class="strings"></div>
+      <h2>Métronome</h2>
+      <div class="key-row">
+        <button id="metro-play" class="mode" aria-pressed="false">▶ Démarrer</button>
+        <select id="metro-beats" aria-label="Temps par mesure">
+          <option value="2">2 temps</option>
+          <option value="3">3 temps</option>
+          <option value="4">4 temps</option>
+          <option value="6">6 temps</option>
+        </select>
+        <label class="tempo"><input id="metro-bpm" type="range" min="40" max="220" aria-label="Tempo du métronome"> <span id="metro-label"></span></label>
+      </div>
+      <div id="metro-dots" class="dots" aria-hidden="true"></div>
+    </section>
+    <section id="view-ear" hidden>
+      <div class="key-row">
+        <select id="ear-kind" aria-label="Exercice">
+          <option value="intervals">Intervalles</option>
+          <option value="chords">Accords</option>
+        </select>
+        <select id="ear-level" aria-label="Niveau">
+          <option value="easy">Facile</option>
+          <option value="full">Complet</option>
+        </select>
+        <strong id="ear-score"></strong>
+      </div>
+      <div class="key-row">
+        <button id="ear-next" class="mode">▶ Commencer</button>
+        <button id="ear-replay" class="mode" hidden>Réécouter</button>
+      </div>
+      <p id="ear-msg" class="msg" role="status"></p>
+      <div id="ear-choices" class="ear-choices"></div>
+    </section>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
