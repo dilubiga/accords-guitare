@@ -1,0 +1,69 @@
+/* The guide: text beside the app's own diagrams. */
+.guide main, .hero { max-width: 860px; margin: 0 auto; padding: 16px; }
+.hero h1 { font-size: 34px; margin: 12px 0 4px; }
+.legend { color: var(--muted); font-size: 14px; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #7F77DD; margin: 0 4px 0 12px; }
+.dot.root { background: #D85A30; margin-left: 0; }
+.hero nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+.hero nav a { border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-size: 14px; text-decoration: none; color: var(--text); background: var(--card); }
+.guide section { padding: 28px 0 12px; border-top: 1px solid var(--line); }
+.guide h2 { font-size: 24px; margin: 0 0 8px; }
+.guide h3 { font-size: 17px; margin: 22px 0 8px; }
+.guide figure { margin: 0; }
+.guide figcaption, .note { color: var(--muted); font-size: 14px; }
+.guide table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+.guide th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 500; }
+.guide td, .guide th { padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.scroll { overflow-x: auto; }
+.guide .play { border: none; color: var(--root); padding: 4px 8px; }
+.examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.examples figure { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-align: center; }
+.ex-head { display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 18px; }
+figure[data-neck] { margin: 12px 0; }
+.steps { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-align: center; line-height: 2; }
+.steps b { color: var(--accent); }
+.app { background: var(--accent-bg); border-radius: 12px; padding: 12px 16px; margin: 18px 0; }
+.app p { margin: 4px 0 8px; }
+.app a { display: inline-block; margin-right: 16px; font-weight: 600; }
+.seq { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.seq span { border: 1px solid var(--line); border-radius: 8px; padding: 2px 10px; background: var(--card); font-weight: 600; }
+.seq-line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.seq-line p { margin: 6px 0; }
+.shot { margin: 16px 0 !important; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.wheel { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(260px, 1fr); gap: 20px; align-items: center; }
+#circle svg { width: 100%; display: block; }
+#circle g { cursor: pointer; }
+#circle circle { fill: var(--card); stroke: var(--line); }
+#circle text { text-anchor: middle; fill: var(--text); font-weight: 600; }
+#circle .sig { fill: var(--muted); font-weight: 400; }
+#circle .near circle { fill: var(--accent-bg); stroke: var(--accent); }
+#circle .here circle { fill: #D85A30; stroke: #D85A30; }
+#circle .here text { fill: #fff; }
+#key-chords { grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); }
+#key-chords .T, .functions .T { border-color: #7F77DD; box-shadow: inset 0 -3px #7F77DD; }
+#key-chords .S, .functions .S { border-color: #3f9d78; box-shadow: inset 0 -3px #3f9d78; }
+#key-chords .D, .functions .D { border-color: #D85A30; box-shadow: inset 0 -3px #D85A30; }
+.functions { list-style: none; padding: 0; }
+.functions li { margin: 8px 0; }
+.functions span { display: inline-block; min-width: 74px; text-align: center; padding: 0 8px 2px; margin-right: 6px; border-radius: 4px; }
+.blues { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.blues span { text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--card); font-weight: 600; }
+.modes tr.on { background: var(--accent-bg); }
+.modes mark { background: none; color: inherit; font-weight: 700; border: 2px solid var(--root); border-radius: 6px; padding: 0 4px; }
+.modes td:nth-child(3), #formulas td:nth-child(4) { white-space: nowrap; }
+.end { text-align: center; margin: 24px 0; }
+@media (max-width: 600px) { .wheel { grid-template-columns: 1fr; } .guide td, .guide th { font-size: 14px; } }
+@media print {
+  @page { margin: 14mm; }
+  .back, .hero nav, #print, .play, .app a, .end { display: none !important; }
+  body.guide { background: #fff; font-size: 13px; }
+  .guide main, .hero { max-width: none; padding: 0; }
+  .guide figure, .guide tr, .modes, .app, .wheel, .steps, .blues { break-inside: avoid; }
+  .guide h2, .guide h3 { break-after: avoid; }
+  .neck { min-width: 0 !important; }
+  .neck-wrap, .scroll { overflow: visible; }
+  .examples { grid-template-columns: repeat(3, 1fr); }
+  .shot img { max-height: 95mm; width: auto; max-width: 100%; }
+  #circle svg { max-width: 280px; }
+}

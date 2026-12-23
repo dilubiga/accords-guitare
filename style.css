@@ -41,9 +41,12 @@ h1 { margin: 0; font-size: 28px; font-weight: 600; }
 .favs li { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
 .favs .open-fav { border: none; padding: 0; text-align: left; flex: 1; }
 .favs .shape { color: var(--muted); font-family: ui-monospace, monospace; margin-left: 8px; }
-.bar #tuning { margin-left: auto; width: 200px; }
+.bar #tuning { margin-left: auto; width: 176px; }
+.bar select { padding: 6px 4px; }
 .capo-note { margin: 2px 0 0; font-size: 14px; }
 .key-parent { margin: 0 0 10px; font-size: 14px; }
+.guide-link { border: 1px solid var(--accent); border-radius: 8px; padding: 6px 12px; text-decoration: none; font-weight: 600; }
+a { color: var(--accent); }
 .key-panel { margin-bottom: 16px; }
 .key-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .key-row .play { color: var(--root); }

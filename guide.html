@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide : la théorie et l'appli</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body class="guide">
+  <header class="hero">
+    <a href="./" class="back">← Retour à l'appli</a>
+    <h1>La théorie et l'appli</h1>
+    <p>Comment les accords, les gammes et les modes s'emboîtent, et où les trouver dans l'appli. Touche ▶ pour entendre chaque exemple.</p>
+    <p class="legend"><span class="dot root"></span> tonique, la note qui donne son nom <span class="dot"></span> les autres notes</p>
+    <nav aria-label="Sommaire">
+      <a href="#appli">1. L'appli en bref</a><a href="#intervalles">2. Intervalles</a><a href="#accords">3. Accords</a><a href="#renversements">4. Renversements</a><a href="#gammes">5. Gamme majeure et mineure</a><a href="#tonalite">6. Accords d'une tonalité</a><a href="#progressions">7. Progressions</a><a href="#pentatoniques">8. Pentatoniques et blues</a><a href="#modes">9. Modes</a><a href="#accordages">10. Accordages et capo</a><a href="#basse">11. Basse</a><a href="#outils">12. Accordeur et métronome</a><a href="#oreille">13. Oreille</a><a href="#routine">14. Routine de 15 minutes</a>
+    </nav>
+    <button id="print" class="mode">Imprimer</button>
+  </header>
+
+  <main>
+    <section id="appli">
+      <h2>1. L'appli en bref</h2>
+      <table>
+        <tr><th>Onglet</th><th>La question à laquelle il répond</th></tr>
+        <tr><td><b>Accords</b></td><td>Comment se joue cet accord, et quelles notes contient-il ?</td></tr>
+        <tr><td><b>Tonalité</b></td><td>Quels accords et quelle gamme vont ensemble ?</td></tr>
+        <tr><td><b>Favoris</b></td><td>Où sont les accords et positions que j'ai gardés avec ☆ ?</td></tr>
+        <tr><td><b>Outils</b></td><td>Ma guitare est-elle juste ? Est-ce que je garde le tempo ?</td></tr>
+        <tr><td><b>Oreille</b></td><td>Est-ce que je reconnais ce que j'entends ?</td></tr>
+      </table>
+      <p>Deux menus restent en haut partout : l'<b>accordage</b> et le <b>capo</b>. Ils changent toutes les positions d'accords.</p>
+      <figure class="shot"><img src="images/aide-accords.png" alt="L'onglet Accords avec l'accord Am7" loading="lazy">
+        <figcaption>L'onglet Accords. Tape <b>Am7</b>, <b>D/F#</b> ou <b>Rém7</b>. Chaque carte est une position : ▶ la joue, ☆ la garde.</figcaption></figure>
+      <h3>Lire un schéma</h3>
+      <div class="examples">
+        <figure data-chord="C" data-shape="x32010" data-show="fingers"><figcaption>Les chiffres sont les <b>doigts</b> : 1 index, 2 majeur, 3 annulaire, 4 auriculaire.</figcaption></figure>
+        <figure data-chord="C" data-shape="x32010"><figcaption>Le même, avec les <b>intervalles</b>. Ils disent à quoi sert chaque note.</figcaption></figure>
+        <figure data-chord="F" data-shape="133211" data-show="fingers"><figcaption>La barre mauve est un <b>barré</b>. × : corde muette, ○ : corde à vide.</figcaption></figure>
+      </div>
+      <aside class="app"><b>Dans l'appli</b><p>Le bouton « Afficher les intervalles » fait passer tous les schémas des doigts aux intervalles. C'est le lien entre tes mains et la théorie.</p><a href="./#accord=Am7">Ouvrir Am7</a></aside>
+    </section>
+
+    <section id="intervalles">
+      <h2>2. Les intervalles</h2>
+      <p>Un intervalle est la distance entre deux notes. Sur la guitare, <b>une case = un demi-ton</b>, et douze demi-tons font une octave. Tout le reste de ce guide se construit avec ces douze distances.</p>
+      <div class="scroll"><table><thead><tr><th></th><th>Cases</th><th>Symbole</th><th>Nom</th><th>Pour t'en souvenir</th></tr></thead><tbody id="intervals"></tbody></table></div>
+      <p class="note">Un <b>b</b> baisse la note d'un demi-ton, un <b>#</b> la monte. Au-delà de l'octave, on continue à compter : la 9 est une 2 à l'octave, la 11 une 4, la 13 une 6.</p>
+      <aside class="app"><b>Dans l'appli</b><p>Onglet Oreille, exercice « Intervalles ». Commence par le niveau facile : seconde, tierce, quinte et octave.</p><a href="./#onglet=oreille">Ouvrir l'onglet Oreille</a></aside>
+    </section>
+
+    <section id="accords">
+      <h2>3. Construire un accord</h2>
+      <p>Un accord de base a trois notes : la <b>tonique</b> (1), la <b>tierce</b> (3) et la <b>quinte</b> (5). La tierce décide de l'humeur. Baisse-la d'une case, et le majeur devient mineur.</p>
+      <div class="examples">
+        <figure data-chord="A" data-shape="x02220"><figcaption>1 3 5 : la tierce est majeure.</figcaption></figure>
+        <figure data-chord="Am" data-shape="x02210"><figcaption>1 b3 5 : une seule note a bougé.</figcaption></figure>
+        <figure data-chord="Asus4" data-shape="x02230"><figcaption>1 4 5 : la tierce est remplacée, l'accord reste en suspens.</figcaption></figure>
+      </div>
+      <h3>Ajouter une septième</h3>
+      <p>Une quatrième note donne sa couleur à l'accord. De gauche à droite, une seule note baisse à chaque fois.</p>
+      <div class="examples">
+        <figure data-chord="Amaj7" data-shape="576655"><figcaption>7 majeure : doux.</figcaption></figure>
+        <figure data-chord="A7" data-shape="575655"><figcaption>b7 : l'accord veut aller ailleurs.</figcaption></figure>
+        <figure data-chord="Am7" data-shape="575555"><figcaption>b3 et b7 : mineur adouci.</figcaption></figure>
+      </div>
+      <h3>Tous les types d'accords de l'appli</h3>
+      <div class="scroll"><table><thead><tr><th></th><th>Accord</th><th>Nom</th><th>Formule</th><th>Notes en Do</th><th>Couleur</th></tr></thead><tbody id="formulas"></tbody></table></div>
+      <p class="note">La guitare n'a que six cordes et ta main quatre doigts. Dans les accords riches, on peut laisser tomber la quinte : elle change peu la couleur. La tierce et la septième, elles, comptent. L'appli fait ce choix dans certaines positions. Seule exception : dans un accord 11, on enlève la tierce, parce qu'elle frotte contre la 11.</p>
+      <aside class="app"><b>Dans l'appli</b><p>Cherche un accord, puis change une seule chose à la fin de son nom : A, Am, A7, Amaj7, Am7. Avec les intervalles affichés, tu vois quelle note bouge.</p><a href="./#accord=Amaj7">Ouvrir Amaj7</a></aside>
+    </section>
+
+    <section id="renversements">
+      <h2>4. Renversements et accords « slash »</h2>
+      <p>Quand la note la plus grave n'est pas la tonique, l'accord est <b>renversé</b>. On l'écrit avec une barre : D/F# est un D avec un F# à la basse. Ce sont les mêmes notes, mais la ligne de basse devient plus coulante.</p>
+      <div class="seq-line"><div data-play="G D Em"></div><p>La basse saute.</p></div>
+      <div class="seq-line"><div data-play="G D/F# Em"></div><p>La basse descend : G, F#, E.</p></div>
+      <aside class="app"><b>Dans l'appli</b><p>Tape la barre oblique directement dans la recherche. La note de basse peut aussi être étrangère à l'accord, comme C/D.</p><a href="./#accord=D/F%23">Ouvrir D/F#</a></aside>
+    </section>
+
+    <section id="gammes">
+      <h2>5. Gamme majeure et gamme mineure</h2>
+      <p>Une gamme majeure suit toujours le même trajet, en tons (T, deux cases) et demi-tons (½, une case) :</p>
+      <p class="steps"><b>1</b> T <b>2</b> T <b>3</b> ½ <b>4</b> T <b>5</b> T <b>6</b> T <b>7</b> ½ <b>8</b></p>
+      <figure data-neck="G major"><figcaption>Sol majeur : G A B C D E F#.</figcaption></figure>
+      <h3>La relative mineure</h3>
+      <p>Pars de la sixième note d'une gamme majeure et garde les mêmes notes : tu obtiens sa <b>relative mineure</b>. Sol majeur et Mi mineur ont les mêmes sept notes, mais pas la même maison.</p>
+      <figure data-neck="E minor"><figcaption>Mi mineur : les mêmes pastilles, mais la tonique est passée de G à E.</figcaption></figure>
+      <aside class="app"><b>Dans l'appli</b><p>Onglet Tonalité : choisis une note et un mode, puis « Voir sur le manche ». ▶ joue la gamme. La petite ligne « Mêmes notes que… » te donne la gamme majeure cousine.</p><a href="./#onglet=tonalite&amp;note=G&amp;mode=major&amp;manche=guitare">Ouvrir Sol majeur</a><a href="./#onglet=tonalite&amp;note=E&amp;mode=minor&amp;manche=guitare">Ouvrir Mi mineur</a></aside>
+    </section>
+
+    <section id="tonalite">
+      <h2>6. Les accords d'une tonalité</h2>
+      <p>Prends une gamme et empile une note sur deux à partir de chaque degré. Tu obtiens sept accords qui vont ensemble. En majeur, l'ordre est toujours le même :</p>
+      <p class="steps"><b>I</b> majeur · <b>ii</b> mineur · <b>iii</b> mineur · <b>IV</b> majeur · <b>V</b> majeur · <b>vi</b> mineur · <b>vii°</b> diminué</p>
+      <p>Une majuscule veut dire majeur, une minuscule mineur. Ces chiffres permettent de parler d'une chanson sans dire dans quelle tonalité elle est.</p>
+      <div class="wheel">
+        <div id="circle"></div>
+        <div>
+          <h3 id="key-title"></h3>
+          <div id="key-chords" class="key-chords"></div>
+          <ul class="functions">
+            <li><span class="T">Repos</span> I, iii et vi : on est à la maison.</li>
+            <li><span class="S">Départ</span> ii et IV : on s'éloigne.</li>
+            <li><span class="D">Tension</span> V et vii° : on veut rentrer.</li>
+          </ul>
+        </div>
+      </div>
+      <p>C'est le <b>cycle des quintes</b>. Touche une tonalité. Ses voisines partagent six notes sur sept avec elle : ce sont son IV et son V. Au centre, sa relative mineure. Au bord, le nombre de dièses ou de bémols.</p>
+      <figure class="shot"><img src="images/aide-tonalite.png" alt="L'onglet Tonalité en Sol majeur" loading="lazy">
+        <figcaption>L'onglet Tonalité : la gamme et le manche en haut, les sept accords et leurs degrés, puis la progression.</figcaption></figure>
+      <p class="note">En mineur naturel, le cinquième accord est mineur (Em en La mineur). Beaucoup de chansons le remplacent par un accord de septième, E7, parce qu'il ramène plus fort vers Am. Cherche-le dans l'onglet Accords.</p>
+      <aside class="app"><b>Dans l'appli</b><p>« Avec les septièmes » enrichit les sept accords d'un coup. Touche un accord pour voir ses positions en dessous.</p><a href="./#onglet=tonalite&amp;note=C&amp;mode=major">Ouvrir Do majeur</a></aside>
+    </section>
+
+    <section id="progressions">
+      <h2>7. Les progressions</h2>
+      <p>Une progression est un petit voyage : repos, départ, tension, retour. En Do majeur :</p>
+      <div class="scroll"><table>
+        <tr><th>Degrés</th><th>Écoute en Do</th><th>Ce qui se passe</th></tr>
+        <tr><td>I – IV – V – IV</td><td><div data-play="C F G F"></div></td><td>Le trio de base du rock et du folk.</td></tr>
+        <tr><td>I – V – vi – IV</td><td><div data-play="C G Am F"></div></td><td>La pop des quarante dernières années.</td></tr>
+        <tr><td>I – vi – IV – V</td><td><div data-play="C Am F G"></div></td><td>Les ballades des années 50.</td></tr>
+        <tr><td>ii – V – I</td><td><div data-play="Dm7 G7 Cmaj7"></div></td><td>Départ, tension, repos : le cœur du jazz.</td></tr>
+        <tr><td>i – VII – VI – VII</td><td><div data-play="Am G F G"></div></td><td>En La mineur : la descente rock.</td></tr>
+      </table></div>
+      <aside class="app"><b>Dans l'appli</b><p>Onglet Tonalité, section Progression : choisis un enchaînement et « Jouer en boucle ». Change de tonalité pendant que ça joue, et les mêmes degrés suivent. Affiche le manche et improvise par-dessus.</p><a href="./#onglet=tonalite&amp;note=A&amp;mode=minor&amp;gamme=penta&amp;manche=guitare">Improviser en La mineur</a></aside>
+    </section>
+
+    <section id="pentatoniques">
+      <h2>8. Pentatoniques et blues</h2>
+      <p>Retire de la gamme les deux notes qui créent les frottements d'un demi-ton. Il en reste cinq, qui sonnent bien presque partout.</p>
+      <ul>
+        <li><b>Pentatonique majeure</b> : 1 2 3 5 6 (sans la 4 ni la 7).</li>
+        <li><b>Pentatonique mineure</b> : 1 b3 4 5 b7 (sans la 2 ni la b6).</li>
+      </ul>
+      <figure data-neck="A minor" data-penta data-show="intervals"><figcaption>La mineur pentatonique. Repère la forme entre les cases 5 et 8 : c'est la plus jouée.</figcaption></figure>
+      <h3>Le blues en 12 mesures</h3>
+      <p>Trois accords, tous en septième. En La :</p>
+      <div class="blues"><span>A7</span><span>A7</span><span>A7</span><span>A7</span><span>D7</span><span>D7</span><span>A7</span><span>A7</span><span>E7</span><span>D7</span><span>A7</span><span>E7</span></div>
+      <p>Le secret du son blues : jouer la pentatonique <b>mineure</b> par-dessus ces accords <b>majeurs</b>. La b3 de la gamme frotte contre la 3 de l'accord.</p>
+      <aside class="app"><b>Dans l'appli</b><p>Le menu « Gamme complète » passe à « Pentatonique ». Pour le blues, mets la note sur A, le mode sur majeur et la progression « Blues 12 mesures ». Pour voir la pentatonique mineure, ouvre La mineur et retiens la forme avant de lancer le blues.</p><a href="./#onglet=tonalite&amp;note=A&amp;mode=minor&amp;gamme=penta&amp;manche=guitare">Voir la gamme</a><a href="./#onglet=tonalite&amp;note=A&amp;mode=major">Ouvrir La majeur</a></aside>
+    </section>
+
+    <section id="modes">
+      <h2>9. Les modes</h2>
+      <p>Un mode est une gamme majeure dont on a changé la <b>maison</b>. Joue les notes de Do majeur en te posant sur D : c'est Ré dorien. Pour entendre sa couleur, il vaut mieux comparer les modes à partir de la <b>même</b> tonique. Les voici tous en Do, du plus lumineux au plus sombre. D'une ligne à l'autre, une seule note baisse.</p>
+      <div class="scroll"><table class="modes"><thead><tr><th></th><th>Mode</th><th>Formule (note typique encadrée)</th><th>Couleur</th><th>Accords à jouer en boucle</th></tr></thead><tbody id="mode-rows"></tbody></table></div>
+      <h3 id="mode-title"></h3>
+      <div id="mode-neck" class="neck-wrap" tabindex="0"></div>
+      <p class="note">Pour qu'un mode s'entende, reviens souvent à sa tonique et insiste sur sa note typique. Sinon, l'oreille retourne à la gamme majeure. Le locrien a une quinte diminuée : il n'a pas de vraie pentatonique, et l'appli la désactive.</p>
+      <aside class="app"><b>Dans l'appli</b><p>Onglet Tonalité, deuxième menu. Les sept accords et leurs degrés changent avec le mode.</p><a href="./#onglet=tonalite&amp;note=D&amp;mode=dorian&amp;manche=guitare">Ouvrir Ré dorien</a><a href="./#onglet=tonalite&amp;note=G&amp;mode=mixolydian&amp;manche=guitare">Ouvrir Sol mixolydien</a></aside>
+    </section>
+
+    <section id="accordages">
+      <h2>10. Accordages et capo</h2>
+      <p>Changer d'accordage ne change pas les notes d'un accord : un G reste G, B et D. Ce qui change, c'est où tes doigts vont les chercher, et quelles cordes peuvent sonner à vide.</p>
+      <table>
+        <tr><th>Accordage</th><th>À quoi il sert</th></tr>
+        <tr><td><b>Drop D</b></td><td>Un D plus grave, et des power chords à un doigt.</td></tr>
+        <tr><td><b>DADGAD</b></td><td>Des accords suspendus et des bourdons, très folk celtique.</td></tr>
+        <tr><td><b>Open G, Open E</b></td><td>Les cordes à vide forment déjà un accord : parfait pour la slide.</td></tr>
+        <tr><td><b>Un demi-ton ou un ton plus bas</b></td><td>Des cordes plus souples et un chant moins haut.</td></tr>
+      </table>
+      <h3>Le capo</h3>
+      <p>Le capo monte toutes les cordes à vide. Tu gardes une forme facile, et l'accord entendu est plus haut. Lis le tableau ainsi : forme de G avec capo 2 = A.</p>
+      <div class="scroll"><table id="capo-table"></table></div>
+      <aside class="app"><b>Dans l'appli</b><p>Cherche l'accord que tu veux <b>entendre</b>, puis choisis le capo. L'appli te dit quelle forme jouer. Dans les schémas, les cases se comptent à partir du capo ; sur le grand manche, ce sont les vraies cases. Pour un chanteur, change le capo jusqu'à trouver des formes faciles.</p><a href="./#accord=Bb">Essayer avec Bb</a></aside>
+    </section>
+
+    <section id="basse">
+      <h2>11. La basse</h2>
+      <p>La basse a les quatre cordes graves de la guitare, une octave plus bas. Son rôle est de dire où est la maison : la <b>tonique</b> sur le premier temps, puis souvent la <b>quinte</b>. Les autres notes de la gamme servent à marcher d'un accord au suivant.</p>
+      <figure data-neck="G major" data-bass><figcaption>Sol majeur à la basse. Les pastilles orange sont tes points de départ.</figcaption></figure>
+      <aside class="app"><b>Dans l'appli</b><p>Onglet Tonalité, « Voir sur le manche », puis « Manche de basse ». Le manche suit l'accordage choisi.</p><a href="./#onglet=tonalite&amp;note=G&amp;mode=major&amp;manche=basse">Ouvrir la basse</a></aside>
+    </section>
+
+    <section id="outils">
+      <h2>12. Accordeur et métronome</h2>
+      <p>Un demi-ton se divise en 100 <b>centièmes</b>. L'accordeur dit « Juste » à 5 centièmes près.</p>
+      <figure class="shot"><img src="images/aide-outils.png" alt="L'onglet Outils" loading="lazy">
+        <figcaption>L'onglet Outils. Active le micro, joue une corde à la fois. Sans micro, touche une corde pour entendre sa note.</figcaption></figure>
+      <ul>
+        <li>Choisis d'abord l'accordage en haut, et enlève le capo.</li>
+        <li>Si la corde est trop haute, descends plus bas que la note, puis remonte : elle tiendra mieux.</li>
+        <li>Au métronome, commence lentement. Quand c'est propre plusieurs fois de suite, monte de 5 bpm.</li>
+      </ul>
+      <aside class="app"><b>Dans l'appli</b><p>Le premier temps de chaque mesure est plus aigu. Le son du micro reste dans ton appareil.</p><a href="./#onglet=outils">Ouvrir les outils</a></aside>
+    </section>
+
+    <section id="oreille">
+      <h2>13. L'oreille</h2>
+      <p>La théorie sert vraiment quand tu l'entends. Pour les intervalles, chante la chanson repère du <a href="#intervalles">tableau 2</a>. Pour les accords, pose-toi deux questions :</p>
+      <ol>
+        <li>La tierce est-elle claire (majeur) ou sombre (mineur) ? Ni l'un ni l'autre : pense à un sus.</li>
+        <li>Est-ce stable, ou est-ce que ça veut bouger ? Si ça bouge : septième, diminué ou augmenté.</li>
+      </ol>
+      <figure class="shot"><img src="images/aide-oreille.png" alt="L'onglet Oreille" loading="lazy">
+        <figcaption>L'onglet Oreille. Après ta réponse, touche les autres choix pour les comparer sur la même note de départ.</figcaption></figure>
+      <aside class="app"><b>Dans l'appli</b><p>Passe au niveau complet quand tu réussis environ 8 questions sur 10 au niveau facile.</p><a href="./#onglet=oreille">M'entraîner</a></aside>
+    </section>
+
+    <section id="routine">
+      <h2>14. Une routine de 15 minutes</h2>
+      <table>
+        <tr><th>Temps</th><th>Quoi</th><th>Où</th></tr>
+        <tr><td>1 min</td><td>Accorde la guitare.</td><td>Outils</td></tr>
+        <tr><td>3 min</td><td>Reconnais des intervalles, puis des accords.</td><td>Oreille</td></tr>
+        <tr><td>3 min</td><td>Choisis une tonalité et joue la gamme au métronome.</td><td>Tonalité, puis Outils</td></tr>
+        <tr><td>3 min</td><td>Joue ses sept accords en disant leur degré à voix haute.</td><td>Tonalité</td></tr>
+        <tr><td>5 min</td><td>Lance une progression et improvise. Vise une note de l'accord à chaque changement.</td><td>Tonalité</td></tr>
+      </table>
+      <p>Change de tonalité chaque semaine en suivant le <a href="#tonalite">cycle des quintes</a> : une seule note change à la fois.</p>
+      <p class="end"><a href="./">Ouvrir l'appli</a></p>
+    </section>
+  </main>
+  <script type="module" src="src/guide.js"></script>
+</body>
+</html>

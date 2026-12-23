@@ -10,6 +10,7 @@ import { loadSettings, saveSettings } from './settings.js';
 import { setupProgression } from './ui-progression.js';
 import { setupTools } from './ui-tools.js';
 import { setupEar } from './ui-ear.js';
+import { parseLink } from './link.js';
 import { shapeName } from './capo.js';
 import { suggest, inputStatus } from './app-logic.js';
 
@@ -316,6 +317,16 @@ $('neck-for').onchange = e => changeKey({ bass: e.target.value === 'bass' });
 $('scale-kind').onchange = e => changeKey({ penta: e.target.value === 'penta' });
 $('scale-toggle').onclick = () => { key.neck = !key.neck; renderKey(); };
 renderFavs();
+
+function openLink() {
+  const link = parseLink(location.hash);
+  if (!link) return;
+  if (link.key) Object.assign(key, link.key, { index: 0 });
+  setTab(link.tab);
+  if (link.chord) { $('q').value = link.chord; show(link.chord); }
+}
+openLink();
+window.addEventListener('hashchange', openLink);
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   navigator.serviceWorker.register('sw.js').catch(() => {});

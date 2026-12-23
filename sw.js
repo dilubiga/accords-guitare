@@ -1,10 +1,12 @@
 // Offline support: cache the app's static files, use the network first so updates show at once, the cache when offline.
-const CACHE = 'accords-v10';
+const CACHE = 'accords-v12';
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
+  'guide.html', 'guide.css',
+  'images/aide-accords.png', 'images/aide-tonalite.png', 'images/aide-outils.png', 'images/aide-oreille.png',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'src/app.js', 'src/app-logic.js', 'src/audio.js', 'src/capo.js', 'src/diagram.js',
-  'src/ear.js', 'src/favorites.js', 'src/fingering.js', 'src/keys.js', 'src/loop.js', 'src/neck.js', 'src/pitch.js', 'src/progressions.js', 'src/settings.js', 'src/theory.js', 'src/tunings.js', 'src/ui-ear.js', 'src/ui-progression.js', 'src/ui-tools.js', 'src/voicings.js',
+  'src/ear.js', 'src/favorites.js', 'src/fingering.js', 'src/guide.js', 'src/guide-data.js', 'src/keys.js', 'src/link.js', 'src/loop.js', 'src/neck.js', 'src/pitch.js', 'src/progressions.js', 'src/settings.js', 'src/theory.js', 'src/tunings.js', 'src/ui-ear.js', 'src/ui-progression.js', 'src/ui-tools.js', 'src/voicings.js',
 ];
 
 self.addEventListener('install', e => {
