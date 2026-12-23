@@ -1,5 +1,5 @@
 // Offline support: cache the app's static files, use the network first so updates show at once, the cache when offline.
-const CACHE = 'accords-v12';
+const CACHE = 'accords-v13';
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'guide.html', 'guide.css',
@@ -10,7 +10,7 @@ const FILES = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const res = await fetch(e.request);
+      const res = await fetch(e.request, { cache: 'no-cache' }); // ask the server, never trust an old copy
       if (res.ok) await cache.put(e.request, res.clone());
       return res;
     } catch {
